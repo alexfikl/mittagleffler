@@ -10,11 +10,11 @@ contourpy==1.4.0 ; python_full_version >= '3.12'
     # via matplotlib
 cycler==0.12.1
     # via matplotlib
-exceptiongroup==1.3.1 ; python_full_version < '3.11'
+exceptiongroup==1.3.2 ; python_full_version < '3.11'
     # via pytest
 fonttools==4.65.0 ; python_full_version < '3.11'
     # via matplotlib
-fonttools==4.68.0 ; python_full_version >= '3.11'
+fonttools==4.69.1 ; python_full_version >= '3.11'
     # via matplotlib
 iniconfig==2.3.1
     # via pytest
@@ -38,12 +38,12 @@ numpy==2.4.6 ; python_full_version == '3.11.*'
     #   pymittagleffler (pyproject.toml)
     #   contourpy
     #   matplotlib
-numpy==2.5.4 ; python_full_version >= '3.12'
+numpy==2.5.5 ; python_full_version >= '3.12'
     # via
     #   pymittagleffler (pyproject.toml)
     #   contourpy
     #   matplotlib
-packaging==26.3
+packaging==26.4
     # via
     #   matplotlib
     #   pytest
@@ -67,7 +67,7 @@ python-dateutil==3.0.0 ; python_full_version < '3.11'
     # via matplotlib
 python-dateutil==4.0.0 ; python_full_version >= '3.11'
     # via matplotlib
-ruff==0.17.5
+ruff==0.17.6
     # via pymittagleffler (pyproject.toml:test)
 scienceplots==2.2.2
     # via pymittagleffler (pyproject.toml:test)
@@ -75,7 +75,7 @@ six==1.17.0 ; python_full_version < '3.11'
     # via python-dateutil
 tomli==2.5.0 ; python_full_version < '3.11'
     # via pytest
-ty==0.0.102
+ty==0.0.112
     # via pymittagleffler (pyproject.toml:test)
 typing-extensions==4.16.0 ; python_full_version < '3.11'
     # via exceptiongroup
