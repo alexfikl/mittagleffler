@@ -75,7 +75,7 @@ six==1.17.0 ; python_full_version < '3.11'
     # via python-dateutil
 tomli==2.5.0 ; python_full_version < '3.11'
     # via pytest
-ty==0.0.112
+ty==1.0.0
     # via pymittagleffler (pyproject.toml:test)
 typing-extensions==4.16.0 ; python_full_version < '3.11'
     # via exceptiongroup

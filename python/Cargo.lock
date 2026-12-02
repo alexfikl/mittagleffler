@@ -57,9 +57,9 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
 name = "lambert_w"
-version = "2.1.12"
+version = "2.1.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bc34a81983c0c71f38f750e8d1a6b285dced4052ded45fb63bf91d890a76a57c"
+checksum = "652c554c0fdf6fa7ad354609171c7905172371ee1654f66bae0a54c449973590"
 dependencies = [
  "num-complex",
  "num-traits",
