@@ -61,13 +61,13 @@ pytest==9.2.0
     # via
     #   pymittagleffler (pyproject.toml:test)
     #   pytest-github-actions-annotate-failures
-pytest-github-actions-annotate-failures==0.4.2
+pytest-github-actions-annotate-failures==0.4.3
     # via pymittagleffler (pyproject.toml:test)
 python-dateutil==3.0.0 ; python_full_version < '3.11'
     # via matplotlib
 python-dateutil==4.0.0 ; python_full_version >= '3.11'
     # via matplotlib
-ruff==0.17.6
+ruff==0.17.7
     # via pymittagleffler (pyproject.toml:test)
 scienceplots==2.2.2
     # via pymittagleffler (pyproject.toml:test)
@@ -75,7 +75,7 @@ six==1.17.0 ; python_full_version < '3.11'
     # via python-dateutil
 tomli==2.5.0 ; python_full_version < '3.11'
     # via pytest
-ty==1.0.0
+ty==1.4.0
     # via pymittagleffler (pyproject.toml:test)
 typing-extensions==4.16.0 ; python_full_version < '3.11'
     # via exceptiongroup

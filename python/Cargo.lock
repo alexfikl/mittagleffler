@@ -57,9 +57,9 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
 name = "lambert_w"
-version = "2.1.13"
+version = "2.1.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "652c554c0fdf6fa7ad354609171c7905172371ee1654f66bae0a54c449973590"
+checksum = "18377a297631637257c2bc91e93757bf5ae6efbcfd21c8005b6f676ff12b48c7"
 dependencies = [
  "num-complex",
  "num-traits",
@@ -349,9 +349,9 @@ dependencies = [
 
 [[package]]
 name = "rustc-hash"
-version = "2.1.3"
+version = "2.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d"
+checksum = "ca420ddf5554e546a707e0ecb8bd311d505ee00b40982a7064b8bdc48aa59336"
 
 [[package]]
 name = "smallvec"
