@@ -86,10 +86,10 @@ lint.select = [
 ]
 lint.ignore = [
     "assert",                                    # assert
-    "exec-builtin",                              # exec-builtin
-    "invalid-argument-name",                     # non-lowercase-argument
+    "exec",                                      # exec-builtin
     "module-import-not-at-top-of-file",          # module-import-not-at-top-of-file
     "non-empty-init-module",                     # non-empty-init-module
+    "non-lowercase-parameter-name",              # non-lowercase-argument
     "non-lowercase-variable-in-function",        # non-lowercase-variable-in-function
     "quoted-annotation",                         # quoted-annotation
     "single-line-implicit-string-concatenation", # single-line-implicit-string-concatenation
