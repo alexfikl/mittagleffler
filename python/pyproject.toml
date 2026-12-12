@@ -85,15 +85,15 @@ lint.select = [
     "W",   # flake8
 ]
 lint.ignore = [
-    "assert",                                    # assert
-    "exec",                                      # exec-builtin
-    "module-import-not-at-top-of-file",          # module-import-not-at-top-of-file
-    "non-empty-init-module",                     # non-empty-init-module
-    "non-lowercase-parameter-name",              # non-lowercase-argument
-    "non-lowercase-variable-in-function",        # non-lowercase-variable-in-function
-    "quoted-annotation",                         # quoted-annotation
-    "single-line-implicit-string-concatenation", # single-line-implicit-string-concatenation
-    "whitespace-before-punctuation",             # whitespace-before-punctuation
+    "assert",
+    "exec",
+    "module-import-not-at-top-of-file",
+    "non-empty-init-module",
+    "non-lowercase-parameter-name",
+    "non-lowercase-variable-in-function",
+    "quoted-annotation",
+    "single-line-implicit-string-concatenation",
+    "whitespace-before-punctuation",
 ]
 lint.flake8-quotes.docstring-quotes = "double"
 lint.flake8-quotes.inline-quotes = "double"
