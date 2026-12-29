@@ -17,15 +17,13 @@ keywords = [
 license = "MIT"
 maintainers = [ { name = "Alexandru Fikl", email = "alexfikl@gmail.com" } ]
 authors = [ { name = "Alexandru Fikl", email = "alexfikl@gmail.com" } ]
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "Natural Language :: English",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
@@ -60,7 +58,6 @@ profile = "release"
 strip = true
 
 [tool.ruff]
-target-version = "py310"
 line-length = 88
 preview = true
 lint.select = [
