@@ -1,3 +1,11 @@
+Version 0.4.1 (December 29, 2026)
+--------------------------------
+
+Maintenance
+^^^^^^^^^^^
+
+* Fix wheel build on CI using Python 3.10.
+
 Version 0.4.0 (December 29, 2026)
 --------------------------------
 
