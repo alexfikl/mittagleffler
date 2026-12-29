@@ -1,3 +1,13 @@
+Version 0.4.0 (December 29, 2026)
+--------------------------------
+
+Dependencies
+^^^^^^^^^^^^
+
+* Bump minimum Python version to 3.12.
+* Port to ``smallvec`` 2.0. This should be faster, but probably not noticeable.
+
+
 Version 0.3.0 (October 20, 2026)
 --------------------------------
 
