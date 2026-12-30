@@ -45,6 +45,95 @@ fn test_special_cases_vs_algorithm() {
 }
 
 #[test]
+fn test_special_cases_precision() {
+    let alpha = 1.0;
+    let beta = 2.0;
+
+    // Reference values E_{1,2}(z) = (exp(z) - 1) / z computed with mpmath at
+    // 100 decimal digits and rounded to f64. The following code was used
+    // ```python
+    // import mpmath as mp
+    //
+    // points = [
+    //     mp.mpf(-1.0e-12),
+    //     mp.mpf(-1.0e-8),
+    //     mp.mpf(-1.0e-4),
+    //     mp.mpf(1.0e-4),
+    //     mp.mpf(1.0),
+    //     mp.mpc(1.0e-8, -2.0e-8),
+    //     mp.mpc(0.07, 0.07),
+    //     mp.mpc(0.09, 0.04),
+    //     mp.mpc(-0.05, 0.08),
+    //     mp.mpc(0.0, 0.09),
+    //     mp.mpc(0.11, 0.02),
+    //     mp.mpc(0.24, 0.05),
+    //     mp.mpc(0.26, 0.02),
+    //     mp.mpc(0.5, -0.25),
+    // ]
+    //
+    // for z in points:
+    //     val = (mp.exp(z) - 1) / z
+    //     print(f"c64({float(val.real)!r}, {float(val.imag)!r})")
+    // ```
+
+    let cases = [
+        (c64(-1.0e-12, 0.0), c64(0.9999999999995, 0.0)),
+        (c64(-1.0e-8, 0.0), c64(0.999999995, 0.0)),
+        (c64(-1.0e-4, 0.0), c64(0.999950001666625, 0.0)),
+        (c64(1.0e-4, 0.0), c64(1.0000500016667084, 0.0)),
+        (c64(1.0, 0.0), c64(1.7182818284590453, 0.0)),
+        (
+            c64(1.0e-8, -2.0e-8),
+            c64(1.000000005, -1.0000000066666666e-8),
+        ),
+        (
+            c64(0.07, 0.07),
+            c64(1.0349706069977707, 0.03666190714106617),
+        ),
+        (
+            c64(0.09, 0.04),
+            c64(1.0460956218696318, 0.021238624608038253),
+        ),
+        (
+            c64(-0.05, 0.08),
+            c64(0.9743843816738457, 0.03867084360921667),
+        ),
+        (
+            c64(0.0, 0.09),
+            c64(0.9986505466445672, 0.044969633200063856),
+        ),
+        (
+            c64(0.11, 0.02),
+            c64(1.0570009530305944, 0.010764127341564168),
+        ),
+        (
+            c64(0.24, 0.05),
+            c64(1.1297054842254206, 0.029377926074368555),
+        ),
+        (
+            c64(0.26, 0.02),
+            c64(1.1419576745166458, 0.011914303990197845),
+        ),
+        (
+            c64(0.5, -0.25),
+            c64(1.282266566654548, -0.17466705682944547),
+        ),
+    ];
+
+    for (z, expected) in cases {
+        let result = z.mittag_leffler(alpha, beta).unwrap();
+        let error = (result - expected).norm();
+        let tolerance = 2.0e-15 * expected.norm().max(1.0);
+
+        assert!(
+            error < tolerance,
+            "E(1, 2; {z}) = {result}, expected {expected} \
+             (error {error:.8e}, tolerance {tolerance:.8e})",
+        );
+    }
+}
+
+#[test]
 fn test_param() {
     let ml = GarrappaMittagLeffler::new(None);
     assert!(ml.eps > f64::EPSILON);
