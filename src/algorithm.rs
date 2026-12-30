@@ -22,6 +22,13 @@ pub trait MittagLefflerAlgorithm {
 
 // {{{ known values
 
+// NOTE: the Taylor series for the E_{1, 2}(z) function for small z is given by
+//      E_{1, 2}(z) = sum_{n = 0}^\infty z^n / (n + 1)!
+// so if we take z = 0.1 and truncate at n = 10 terms, the truncation error
+// is at about 1.0e-20. That should be enough for everybody!
+const MITTAG_LEFFLER_12_TAYLOR_EPS: f64 = 0.1;
+const MITTAG_LEFFLER_12_TAYLOR_TERMS: usize = 10;
+
 pub fn mittag_leffler_special(z: Complex64, alpha: f64, beta: f64) -> Option<Complex64> {
     let eps = f64::EPSILON;
 
@@ -55,6 +62,27 @@ pub fn mittag_leffler_special(z: Complex64, alpha: f64, beta: f64) -> Option<Com
 
     if (beta - 2.0).abs() < eps {
         if (alpha - 1.0).abs() < eps {
+            // NOTE: E_{1, 2}(z) = (z.exp() - 1) / z, which can have some
+            // catastrophic cancellations for small z. To work around that we
+            // 1. Use `expm1` if z is real.
+            // 2. Use a Taylor expansion if z is sufficiently small.
+            // 3. Evaluate the expression as is otherwise.
+
+            if z.im == 0.0 {
+                let x = z.re;
+                return Some(Complex64::new(x.exp_m1() / x, 0.0));
+            }
+
+            if z.norm() < MITTAG_LEFFLER_12_TAYLOR_EPS {
+                let mut sum = Complex64::new(1.0, 0.0);
+                let mut term = Complex64::new(1.0, 0.0);
+                for n in 1..=MITTAG_LEFFLER_12_TAYLOR_TERMS {
+                    term = term * z / ((n + 1) as f64);
+                    sum += term;
+                }
+                return Some(sum);
+            }
+
             return Some((z.exp() - 1.0) / z);
         } else if (alpha - 2.0).abs() < eps {
             let z2 = z.sqrt();
