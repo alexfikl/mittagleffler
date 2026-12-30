@@ -405,7 +405,7 @@ fn test_vs_hyperbolic_sine() {
 
 #[test]
 fn test_vs_mathematica() {
-    let eps = 1.0e-5;
+    let eps = 5.0 * f64::EPSILON;
 
     for result in MATHEMATICA_RESULTS {
         let alpha = result.alpha;
@@ -413,15 +413,12 @@ fn test_vs_mathematica() {
 
         for (z, e_ref) in result.z.iter().zip(result.result.iter()) {
             let result = z.mittag_leffler(alpha, beta).unwrap();
-            println!("z: {z}");
-
-            // FIXME: All mathematica results seem to be accurate to 8-ish
-            // digits. Not quite sure what the problem is..
             let error = (result - e_ref).norm();
-            let rtol = 10.0 * eps * e_ref.norm();
+            let rtol = 100.0 * eps * e_ref.norm();
             assert!(
                 error < rtol,
-                "Result {result} Reference {e_ref} Error {error:.8e} (rtol {rtol:.8e})",
+                "E({alpha}, {beta}; {z}) = {result}, reference = {e_ref} \
+                 (error {error:.8e}, rtol {rtol:.8e})",
             );
         }
     }
