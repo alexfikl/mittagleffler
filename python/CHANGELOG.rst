@@ -1,6 +1,13 @@
 Version 0.4.2 (December 30, 2026)
 ---------------------------------
 
+Dependencies
+^^^^^^^^^^^^
+
+* Revert back to ``smallvec`` version 1. The newer version requires a very new
+  Rust compiler, while we want to support some older ones too (e.g. this doesn't
+  work on Ubuntu 26.04 LTS).
+
 Features
 ^^^^^^^^
 

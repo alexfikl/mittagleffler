@@ -147,7 +147,7 @@ fn laplace_transform_inversion(
     // evaluate poles: build (phi, s) pairs, filter out phi <= eps, sort by phi,
     // then prepend the origin sentinel and append phi = +inf.
     let alpha_recip = alpha.recip();
-    let mut poles: SmallVec<(f64, Complex64), N_POLES> = (kmin..=kmax)
+    let mut poles: SmallVec<[(f64, Complex64); N_POLES]> = (kmin..=kmax)
         .filter_map(|k| {
             let s = znorm.powf(alpha_recip)
                 * Complex64::new(0.0, (theta + 2.0 * PI * (k as f64)) / alpha).exp();
@@ -159,8 +159,8 @@ fn laplace_transform_inversion(
 
     // s_star and phi_star: origin at index 0, poles follow, phi = +inf as sentinel at the end.
     let n_poles = poles.len();
-    let mut s_star: SmallVec<Complex64, N_POLES> = SmallVec::with_capacity(n_poles + 1);
-    let mut phi_star: SmallVec<f64, N_POLES> = SmallVec::with_capacity(n_poles + 2);
+    let mut s_star: SmallVec<[Complex64; N_POLES]> = SmallVec::with_capacity(n_poles + 1);
+    let mut phi_star: SmallVec<[f64; N_POLES]> = SmallVec::with_capacity(n_poles + 2);
     s_star.push(Complex64::new(0.0, 0.0));
     phi_star.push(0.0);
     for (phi, s) in poles {
@@ -183,7 +183,7 @@ fn laplace_transform_inversion(
     let q = |j: usize| -> f64 { if j == n_star - 1 { f64::INFINITY } else { 1.0 } };
 
     // find admissible regions
-    let region_index: SmallVec<usize, N_REGIONS> = phi_star
+    let region_index: SmallVec<[usize; N_REGIONS]> = phi_star
         .windows(2)
         .map(|x| x[0] < d_log_eps / t && x[0] < x[1])
         .enumerate()
@@ -192,12 +192,9 @@ fn laplace_transform_inversion(
 
     // evaluate parameters of the Laplace Transform inversion in each region
     let nregions = region_index.last().unwrap() + 1;
-    let mut mu: SmallVec<f64, N_REGIONS> =
-        SmallVec::from_iter(std::iter::repeat_n(f64::INFINITY, nregions));
-    let mut npoints: SmallVec<f64, N_REGIONS> =
-        SmallVec::from_iter(std::iter::repeat_n(f64::INFINITY, nregions));
-    let mut h: SmallVec<f64, N_REGIONS> =
-        SmallVec::from_iter(std::iter::repeat_n(f64::INFINITY, nregions));
+    let mut mu: SmallVec<[f64; N_REGIONS]> = smallvec::smallvec![f64::INFINITY; nregions];
+    let mut npoints: SmallVec<[f64; N_REGIONS]> = smallvec::smallvec![f64::INFINITY; nregions];
+    let mut h: SmallVec<[f64; N_REGIONS]> = smallvec::smallvec![f64::INFINITY; nregions];
 
     let mut found_region = false;
     while !found_region {
