@@ -24,9 +24,16 @@ pub trait MittagLefflerAlgorithm {
 
 // NOTE: the Taylor series for the E_{1, 2}(z) function for small z is given by
 //      E_{1, 2}(z) = sum_{n = 0}^\infty z^n / (n + 1)!
-// so if we take z = 0.1 and truncate at n = 10 terms, the truncation error
-// is at about 1.0e-20. That should be enough for everybody!
-const MITTAG_LEFFLER_12_TAYLOR_EPS: f64 = 0.1;
+// Taking |z| < 0.25 and truncating at n = 10 terms gives a truncation error
+// of about 5.0e-16, balancing the cancellation error in (exp(z) - 1) / z at
+// the cutoff.
+//
+// NOTE: |z| = 0.25 was chosen to balance the error inside and outside the disk
+// at n = 10 terms, i.e.
+//      (inside) ~ (outside)    <=>     r^(n + 1)/(n + 2)! ~ eps / r
+//                               =>     r = (eps * (n + 2)!)^(1 / (n + 2))
+// For eps ~ f64::EPSILON, we get r ~ 0.26.
+const MITTAG_LEFFLER_12_TAYLOR_EPS: f64 = 0.25;
 const MITTAG_LEFFLER_12_TAYLOR_TERMS: usize = 10;
 
 pub fn mittag_leffler_special(z: Complex64, alpha: f64, beta: f64) -> Option<Complex64> {
