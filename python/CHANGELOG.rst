@@ -14,6 +14,7 @@ Fixes
   NaN values or just inaccurate results.
 * Fix ``alpha = inf`` cases, which result in infinite loops in the Garrappa
   algorithm.
+* Fix ``alpha = 0`` special case check. It now returns inf for z = 0.
 
 Version 0.4.1 (December 29, 2026)
 --------------------------------
