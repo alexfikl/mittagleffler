@@ -6,6 +6,7 @@ Fixes
 
 * Fix incorrect factor for ``z.mittag_leffler(3, 1)``.
 * Fix zero-handling in ``mittag_leffler_special``.
+* Fix cancellations for small ``|z|`` in ``mittag_leffler(1, 2)``.
 
 Version 0.4.1 (December 29, 2026)
 --------------------------------

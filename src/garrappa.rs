@@ -27,6 +27,11 @@ const N_REGIONS: usize = 4;
 /// port of the [MATLAB implementation](https://www.mathworks.com/matlabcentral/fileexchange/48154-the-mittag-leffler-function). For a more thorough description
 /// of the parameters see the paper.
 ///
+/// ## Complexity
+///
+/// The pole search iterates over `O(alpha)` candidate poles, so evaluation
+/// cost grows with `alpha` and can become expensive for very large values.
+///
 /// ## References
 ///
 /// 1. R. Garrappa, *Numerical Evaluation of Two and Three Parameter Mittag-Leffler
@@ -74,6 +79,10 @@ impl GarrappaMittagLeffler {
 
 impl MittagLefflerAlgorithm for GarrappaMittagLeffler {
     fn evaluate(&self, z: Complex64, alpha: f64, beta: f64) -> Option<Complex64> {
+        if !alpha.is_finite() || !beta.is_finite() || !z.re.is_finite() || !z.im.is_finite() {
+            return None;
+        }
+
         if alpha < 0.0 {
             return None;
         }

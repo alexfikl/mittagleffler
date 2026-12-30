@@ -37,6 +37,10 @@ const MITTAG_LEFFLER_12_TAYLOR_EPS: f64 = 0.25;
 const MITTAG_LEFFLER_12_TAYLOR_TERMS: usize = 10;
 
 pub fn mittag_leffler_special(z: Complex64, alpha: f64, beta: f64) -> Option<Complex64> {
+    if !alpha.is_finite() || !beta.is_finite() || !z.re.is_finite() || !z.im.is_finite() {
+        return None;
+    }
+
     let eps = f64::EPSILON;
 
     // NOTE: this also handles some divisions by zero in the special cases below
