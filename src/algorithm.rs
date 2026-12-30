@@ -25,6 +25,11 @@ pub trait MittagLefflerAlgorithm {
 pub fn mittag_leffler_special(z: Complex64, alpha: f64, beta: f64) -> Option<Complex64> {
     let eps = f64::EPSILON;
 
+    // NOTE: this also handles some divisions by zero in the special cases below
+    if z.norm() < eps {
+        return Some(Complex64::new(special::Gamma::gamma(beta).recip(), 0.0));
+    }
+
     if alpha.abs() < eps && (z.norm() - 1.0).abs() < eps {
         return Some(1.0 / (1.0 - z) / special::Gamma::gamma(beta));
     }

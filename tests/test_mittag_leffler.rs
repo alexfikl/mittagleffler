@@ -20,6 +20,7 @@ fn test_special_cases_vs_algorithm() {
         (4.0, 1.0),
     ];
     let zs = [
+        c64(0.0, 0.0),
         c64(0.1, 0.0),
         c64(-1.0, 0.0),
         c64(1.0, 0.0),
