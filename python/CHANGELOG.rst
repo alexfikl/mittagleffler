@@ -1,12 +1,19 @@
 Version 0.4.2 (December 30, 2026)
 --------------------------------
 
+Features
+^^^^^^^^
+
+* Improve accuracy for small ``|z|`` in ``mittag_leffler(1, 2)``.
+
 Fixes
 ^^^^^
 
 * Fix incorrect factor for ``z.mittag_leffler(3, 1)``.
-* Fix zero-handling in ``mittag_leffler_special``.
-* Fix cancellations for small ``|z|`` in ``mittag_leffler(1, 2)``.
+* Fix zero-handling in ``mittag_leffler_special``. This would have given incorrect
+  NaN values or just inaccurate results.
+* Fix ``alpha = inf`` cases, which result in infinite loops in the Garrappa
+  algorithm.
 
 Version 0.4.1 (December 29, 2026)
 --------------------------------
