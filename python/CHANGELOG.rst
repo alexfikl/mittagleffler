@@ -1,3 +1,11 @@
+Version 0.4.2 (December 30, 2026)
+--------------------------------
+
+Fixes
+^^^^^
+
+* Fix incorrect factor for ``z.mittag_leffler(3, 1)``.
+
 Version 0.4.1 (December 29, 2026)
 --------------------------------
 
