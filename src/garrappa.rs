@@ -42,6 +42,8 @@ pub struct GarrappaMittagLeffler {
     /// Tolerance used to control the accuracy of evaluating the inverse Laplace
     /// transform used to compute the function. This should match the tolerance
     /// for evaluating the Mittag-Leffler function itself.
+    ///
+    /// Must be finite and positive; otherwise `evaluate` returns `None`.
     pub eps: f64,
     /// Factor used to perturb integration regions.
     pub fac: f64,
@@ -80,6 +82,10 @@ impl GarrappaMittagLeffler {
 impl MittagLefflerAlgorithm for GarrappaMittagLeffler {
     fn evaluate(&self, z: Complex64, alpha: f64, beta: f64) -> Option<Complex64> {
         if !alpha.is_finite() || !beta.is_finite() || !z.re.is_finite() || !z.im.is_finite() {
+            return None;
+        }
+
+        if !self.eps.is_finite() || self.eps <= 0.0 {
             return None;
         }
 
