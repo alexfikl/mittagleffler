@@ -134,6 +134,32 @@ fn test_special_cases_precision() {
 }
 
 #[test]
+fn test_nonfinite_inputs() {
+    let ml = GarrappaMittagLeffler::new(None);
+    let inf = f64::INFINITY;
+    let nan = f64::NAN;
+
+    let inputs = [
+        (c64(inf, 0.0), 1.0, 1.0),
+        (c64(0.0, -inf), 1.0, 1.0),
+        (c64(nan, 0.0), 1.0, 1.0),
+        (c64(1.0, 0.0), inf, 1.0),
+        (c64(1.0, 0.0), nan, 1.0),
+        (c64(1.0, 0.0), 1.0, inf),
+        (c64(1.0, 0.0), 1.0, nan),
+    ];
+    for (z, alpha, beta) in inputs {
+        assert!(ml.evaluate(z, alpha, beta).is_none());
+        assert!(z.mittag_leffler(alpha, beta).is_none());
+    }
+
+    for eps in [0.0, -1.0, nan, inf] {
+        let ml = GarrappaMittagLeffler::new(Some(eps));
+        assert!(ml.evaluate(c64(1.0, 0.0), 1.0, 1.0).is_none());
+    }
+}
+
+#[test]
 fn test_param() {
     let ml = GarrappaMittagLeffler::new(None);
     assert!(ml.eps > f64::EPSILON);
