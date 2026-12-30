@@ -160,6 +160,30 @@ fn test_nonfinite_inputs() {
 }
 
 #[test]
+fn test_alpha_zero() {
+    let cases = [
+        (c64(0.5, 0.0), 1.0, c64(2.0, 0.0)),
+        (c64(2.0, 0.0), 1.0, c64(-1.0, 0.0)),
+        (c64(0.5, 0.0), 3.0, c64(1.0, 0.0)),
+        (c64(0.5, 0.5), 1.0, c64(1.0, 1.0)),
+    ];
+    for (z, beta, expected) in cases {
+        let result = z.mittag_leffler(0.0, beta).unwrap();
+        let error = (result - expected).norm();
+        assert!(
+            error < 1.0e-14,
+            "E(0, {beta}; {z}) = {result}, expected {expected} (error {error:.8e})",
+        );
+    }
+
+    let result = c64(1.0, 0.0).mittag_leffler(0.0, 1.0).unwrap();
+    assert!(
+        result.re.is_infinite() && result.re.is_sign_positive() && result.im == 0.0,
+        "E(0, 1; 1) = {result}",
+    );
+}
+
+#[test]
 fn test_param() {
     let ml = GarrappaMittagLeffler::new(None);
     assert!(ml.eps > f64::EPSILON);

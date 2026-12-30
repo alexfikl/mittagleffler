@@ -48,8 +48,12 @@ pub fn mittag_leffler_special(z: Complex64, alpha: f64, beta: f64) -> Option<Com
         return Some(Complex64::new(special::Gamma::gamma(beta).recip(), 0.0));
     }
 
-    if alpha.abs() < eps && (z.norm() - 1.0).abs() < eps {
-        return Some(1.0 / (1.0 - z) / special::Gamma::gamma(beta));
+    if alpha.abs() < eps {
+        let zm1 = 1.0 - z;
+        if zm1.re == 0.0 && zm1.im == 0.0 {
+            return Some(Complex64::new(f64::INFINITY, 0.0));
+        }
+        return Some(1.0 / zm1 / special::Gamma::gamma(beta));
     }
 
     if (beta - 1.0).abs() < eps {
