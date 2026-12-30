@@ -9,6 +9,41 @@ use mittagleffler::{GarrappaMittagLeffler, MittagLeffler, MittagLefflerAlgorithm
 use reference_data::MATHEMATICA_RESULTS;
 
 #[test]
+fn test_special_cases_vs_algorithm() {
+    let ml = GarrappaMittagLeffler::new(None);
+    let known_alpha_beta = [
+        (1.0, 1.0),
+        (1.0, 2.0),
+        (2.0, 1.0),
+        (2.0, 2.0),
+        (3.0, 1.0),
+        (4.0, 1.0),
+    ];
+    let zs = [
+        c64(0.1, 0.0),
+        c64(-1.0, 0.0),
+        c64(1.0, 0.0),
+        c64(2.0, 0.0),
+        c64(0.3, -0.7),
+    ];
+
+    for (alpha, beta) in known_alpha_beta {
+        for &z in &zs {
+            let result = z.mittag_leffler(alpha, beta).unwrap();
+            let reference = ml.evaluate(z, alpha, beta).unwrap();
+
+            let error = (result - reference).norm();
+            let tolerance = 1.0e-10 * reference.norm().max(1.0);
+            assert!(
+                error < tolerance,
+                "E({alpha}, {beta}; {z}) = {result}, algorithm = {reference} \
+                 (error {error:.8e}, tolerance {tolerance:.8e})",
+            );
+        }
+    }
+}
+
+#[test]
 fn test_param() {
     let ml = GarrappaMittagLeffler::new(None);
     assert!(ml.eps > f64::EPSILON);
